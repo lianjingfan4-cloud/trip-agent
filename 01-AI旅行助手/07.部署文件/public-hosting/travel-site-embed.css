@@ -1,0 +1,20 @@
+/* Site-specific chrome for the copy of Trip Agent embedded at /travel/ (环游). */
+.trip-site-pill {
+  position: fixed; left: 14px; bottom: 14px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: 999px; text-decoration: none;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif; font-size: 12px; letter-spacing: .05em;
+  color: #e8f3ff; background: rgba(7, 24, 44, .86);
+  border: 1px solid rgba(150, 210, 255, .35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+.trip-site-pill:hover { transform: translateY(-2px); border-color: rgba(150, 225, 255, .8); background: rgba(10, 36, 64, .94); }
+.trip-site-pill:focus-visible { outline: 2px solid #9fd8ff; outline-offset: 3px; }
+.tsp-arrow { font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 1; }
+.tsp-dot { width: 3px; height: 3px; border-radius: 50%; background: #7fe3d4; box-shadow: 0 0 6px #7fe3d4; }
+.tsp-mod { color: #9fd8ff; }
+@media (max-width: 650px) {
+  .trip-site-pill { left: 10px; bottom: 10px; padding: 7px 11px; font-size: 11px; }
+}

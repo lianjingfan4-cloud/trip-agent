@@ -1,0 +1,173 @@
+[
+  {
+    "day": 1,
+    "title": "抵达成都 · 茶馆与老街",
+    "transport_cost": 60,
+    "transport_plan": "机场至市区乘地铁，市内按当天地点选择公共交通。",
+    "activities": [
+      {
+        "time": "14:30",
+        "place": "人民公园",
+        "description": "喝盖碗茶，放慢旅行节奏；营业情况请核对。",
+        "cost": 0,
+        "category": "景点",
+        "duration_minutes": 90
+      },
+      {
+        "time": "17:00",
+        "place": "宽窄巷子",
+        "description": "体验成都老街氛围；餐饮另列，不重复计费。",
+        "cost": 0,
+        "category": "街区",
+        "duration_minutes": 90
+      }
+    ],
+    "meals": [
+      {
+        "meal_type": "午餐",
+        "time": "12:30",
+        "place": "市区面馆",
+        "description": "两人简餐规划估算。",
+        "cost": 80
+      },
+      {
+        "meal_type": "晚餐",
+        "time": "19:00",
+        "place": "宽窄巷子附近川菜馆",
+        "description": "两人正餐规划估算。",
+        "cost": 180
+      }
+    ],
+    "lodging": {
+      "name": "春熙路附近经济型酒店",
+      "area": "春熙路地铁站周边",
+      "description": "区域与房型建议；具体房源及价格待查询。",
+      "cost": 300
+    },
+    "travel_legs": [
+      {
+        "phase": "去程",
+        "mode": "高铁或飞机",
+        "from": "上海",
+        "to": "成都",
+        "description": "预留半天抵达；实际班次、票价和时长待查询。",
+        "cost": 1200,
+        "duration_minutes": 240
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "title": "熊猫与城市文化",
+    "transport_cost": 70,
+    "transport_plan": "地铁与公交为主，景点之间预留换乘时间。",
+    "activities": [
+      {
+        "time": "09:00",
+        "place": "成都大熊猫繁育研究基地",
+        "description": "参观熊猫展区；门票及预约规则请核对。",
+        "cost": 110,
+        "category": "景点",
+        "duration_minutes": 180
+      },
+      {
+        "time": "14:00",
+        "place": "成都博物馆",
+        "description": "了解成都历史；开放时间请核对。",
+        "cost": 0,
+        "category": "博物馆",
+        "duration_minutes": 120
+      },
+      {
+        "time": "17:00",
+        "place": "春熙路",
+        "description": "散步与购物，餐饮费用另列。",
+        "cost": 0,
+        "category": "街区",
+        "duration_minutes": 90
+      }
+    ],
+    "meals": [
+      {
+        "meal_type": "早餐",
+        "time": "07:30",
+        "place": "酒店附近早餐店",
+        "description": "两人早餐规划估算。",
+        "cost": 40
+      },
+      {
+        "meal_type": "午餐",
+        "time": "12:30",
+        "place": "熊猫基地附近餐馆",
+        "description": "两人午餐规划估算。",
+        "cost": 120
+      },
+      {
+        "meal_type": "晚餐",
+        "time": "19:00",
+        "place": "春熙路附近火锅店",
+        "description": "两人晚餐规划估算。",
+        "cost": 200
+      }
+    ],
+    "lodging": {
+      "name": "春熙路附近经济型酒店",
+      "area": "春熙路地铁站周边",
+      "description": "续住建议；具体房源及价格待查询。",
+      "cost": 300
+    },
+    "travel_legs": []
+  },
+  {
+    "day": 3,
+    "title": "老街收尾 · 返程",
+    "transport_cost": 60,
+    "transport_plan": "市区至车站或机场预留足够时间，按实际班次调整。",
+    "activities": [
+      {
+        "time": "09:30",
+        "place": "武侯祠",
+        "description": "参观三国文化景点；门票价格请核对。",
+        "cost": 100,
+        "category": "景点",
+        "duration_minutes": 120
+      },
+      {
+        "time": "12:00",
+        "place": "锦里",
+        "description": "轻松漫步后准备返程。",
+        "cost": 0,
+        "category": "街区",
+        "duration_minutes": 60
+      }
+    ],
+    "meals": [
+      {
+        "meal_type": "早餐",
+        "time": "08:00",
+        "place": "酒店附近早餐店",
+        "description": "两人早餐规划估算。",
+        "cost": 40
+      },
+      {
+        "meal_type": "午餐",
+        "time": "13:00",
+        "place": "锦里附近餐馆",
+        "description": "两人午餐规划估算。",
+        "cost": 120
+      }
+    ],
+    "lodging": null,
+    "travel_legs": [
+      {
+        "phase": "返程",
+        "mode": "高铁或飞机",
+        "from": "成都",
+        "to": "上海",
+        "description": "请按实际班次预留去车站或机场的时间；票价待查询。",
+        "cost": 1200,
+        "duration_minutes": 240
+      }
+    ]
+  }
+]

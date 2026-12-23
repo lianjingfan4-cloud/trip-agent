@@ -1,0 +1,36 @@
+.hero{height:1040px}
+.planner-wrap{width:min(760px,calc(100% - 42px));margin-top:-705px;margin-bottom:110px}
+.form-grid{grid-template-columns:1.5fr 1fr 1fr;gap:12px}
+.form-grid .field:first-child{grid-column:span 1}
+.input-shell input[type="date"]{font-size:12px;padding-right:8px;color-scheme:light}
+.preference-picker{margin-top:16px}
+.picker-title,.custom-field>span{display:block;color:#d8e2fb;font-size:12px;font-weight:700;margin-bottom:9px}
+.picker-title small,.custom-field small{color:#a9bce0;font-size:11px;font-weight:400;margin-left:6px}
+.preference-tags{display:flex;flex-wrap:wrap;gap:7px}
+.preference-tags button{border:1px solid #7195c27a;color:#dce9ff;background:#203c6a99;border-radius:20px;padding:7px 11px;font-size:11px}
+.preference-tags button[aria-pressed="true"]{background:#3d7bd4;border-color:#89bbff;color:#fff;box-shadow:0 0 10px #4a91ff55}
+.showcase-btn{display:block;width:100%;margin-top:10px;padding:10px 12px;border:1px solid #82a4db8f;border-radius:7px;background:#17345b99;color:#e7f0ff;font-size:12px;font-weight:700}
+.showcase-btn:hover{background:#2b5289;color:#fff}
+.custom-field{margin-top:16px}
+.custom-field textarea{width:100%;min-height:62px;resize:vertical;border:1px solid #7195c27a;border-radius:7px;background:#f8fbff;color:#203a58;font:inherit;font-size:12px;padding:10px 12px;outline:none}
+.custom-field textarea:focus{border-color:#7cb2ed;box-shadow:0 0 0 3px #4a91ff55}
+.trip-meta{color:#6e839b;font-size:12px;margin:8px 0 0}
+.trip-head .trip-meta{margin:7px 0 0;color:#6e839b;font-size:12px}
+.weather-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:13px 16px;margin:13px 0 18px;border:1px solid #d8e8f6;border-radius:10px;background:linear-gradient(120deg,#f4faff,#eaf4ff);color:#315f91;font-size:12px}
+.weather-card strong{font-size:14px;color:#214d79}.weather-card small{color:#6e849b}
+.weather-card[data-kind="unavailable"]{background:#f7f9fc;color:#7c8b9a;border-color:#e5eaf0}
+.expense-breakdown{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 18px;padding:12px 14px;background:#f7faff;border:1px solid #e1ecf8;border-radius:10px;color:#6c849d;font-size:11px}
+.expense-breakdown span{font-weight:700;color:#385f88;margin-right:auto}.expense-breakdown b{font-weight:600;color:#3d6e9b;white-space:nowrap}
+.trip-essentials{margin:26px 0 22px;padding:22px;border:1px solid #dfeaf6;border-radius:13px;background:linear-gradient(135deg,#fbfdff,#f3f8fe)}
+.essentials-heading h4{margin:6px 0;font-size:18px;color:#244767}.essentials-heading p{margin:0 0 18px;color:#8094a8;font-size:11px}
+.essential-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.essential-grid article{min-width:0;background:#fff;border:1px solid #e0eaf5;border-radius:11px;padding:15px}
+.essential-grid h5{margin:0 0 11px;font-size:14px;color:#245a8a}.essential-grid article>p{font-size:12px;color:#8094a8}
+.essential-row{display:grid;gap:4px;position:relative;border-top:1px solid #edf1f6;padding:10px 0 9px;font-size:11px;color:#7a8da2}
+.essential-row:first-of-type{border-top:0;padding-top:0}.essential-row strong{font-size:12px;color:#254765;line-height:1.5}.essential-row small{font-size:11px;line-height:1.5;color:#8295a7}.essential-row b{font-size:12px;color:#3274bc}
+.day-tab small{display:block;font-size:10px;margin-top:3px;opacity:.7}
+@media(max-width:1200px){.essential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.essential-grid article:last-child{grid-column:1/-1}.essential-grid article{padding:14px}.expense-breakdown span{width:100%}}
+@media(max-width:700px){.essential-grid{grid-template-columns:1fr}.essential-grid article:last-child{grid-column:auto}}
+@media(max-width:760px){.hero{height:1130px}.planner-wrap{margin-top:-795px;margin-bottom:125px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid .field:first-child{grid-column:span 2}}
+@media(max-width:650px){.hero{height:1360px}.planner-wrap{margin-top:-1040px;margin-bottom:150px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-card{padding:18px}.form-grid .field:first-child{grid-column:span 2}.weather-card{gap:7px}.trip-essentials{padding:14px}}
+@media(max-width:380px){.planner-wrap{margin-top:-975px}.input-shell input[type="date"]{font-size:11px}.field-icon{width:30px}}

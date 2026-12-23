@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e2542"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Trip Agent · 智能旅行规划助手</title>
+  <link rel="stylesheet" href="facts-ui.css?v=5">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="reference-home.css"><link rel="stylesheet" href="design-polish.css?v=2"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="route-map.css?v=7"><link rel="stylesheet" href="copilot.css?v=3"><link rel="stylesheet" href="planner-upgrades.css?v=2"><link rel="stylesheet" href="team.css?v=4"><link rel="stylesheet" href="quota.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav container">
+    <a class="brand" href="#home" aria-label="Trip Agent 首页"><span class="brand-mark">✦</span><span>Trip<span class="brand-accent">Agent</span></span></a>
+    <nav aria-label="主导航"><a href="demo.html">一句话体验</a><a href="#planner">开始规划</a><a href="#itinerary">我的行程</a><a href="#how">使用指南</a></nav>
+    <span class="nav-tag"><i class="status-dot"></i> 本地演示模式</span>
+  </div></header>
+  <main id="home">
+    <section class="hero"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-lines"></div>
+      <div class="container hero-inner"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT JOURNEY STARTS HERE</div>
+        <h1>Trip Agent <em>智旅汇</em></h1>
+        <p class="hero-sub">让旅行从这里开启<br>从景点到食宿，多个助手一起规划行程。<br>修改计划，也只需说出你的想法。</p>
+        <div class="hero-pills"><span>✦ 个性化规划</span><span>✦ 对话式调整</span><span>✦ 清晰预算</span></div>
+      </div>
+      <div class="earth-stage" aria-hidden="true"></div>
+      <div class="hero-stats"><div><strong>06</strong><span>专业分工</span></div><div><strong>10</strong><span>最多规划天数</span></div><div><strong>02</strong><span>导出格式</span></div></div>
+      <div class="hero-index">01 / PLAN · EXPLORE · REFINE</div>
+    <section class="planner-wrap container" id="planner"><div class="planner-card">
+      <div class="quota-bar" id="quota-bar" hidden>
+        <div class="quota-title"><span class="quota-dot" aria-hidden="true"></span><span>环游额度</span></div>
+        <div class="quota-metrics" aria-live="polite"></div>
+        <span class="quota-reset" data-q="reset"></span>
+        <p class="quota-hint" data-q="hint"></p>
+      </div>
+      <div class="card-top"><div><span class="section-kicker">PLAN YOUR TRIP</span><h2>下一站，去哪儿？</h2><p>结合逐日天气、人数和预算安排游览与食宿。</p></div><span class="step-chip">01 / 创建行程</span></div>
+      <form id="plan-form"><div class="form-grid">
+        <label class="field"><span>出发城市 <b>*</b></span><div class="input-shell"><span class="field-icon">↗</span><input id="origin" placeholder="例如：上海" maxlength="40" required></div></label>
+        <label class="field"><span>目的地 <b>*</b></span><div class="input-shell"><span class="field-icon">⌖</span><input id="destination" placeholder="例如：成都" maxlength="40" required></div></label>
+        <label class="field"><span>出发日期 <b>*</b></span><div class="input-shell"><span class="field-icon">▦</span><input id="start-date" type="date" required></div></label>
+        <label class="field"><span>结束日期 <b>*</b></span><div class="input-shell"><span class="field-icon">▦</span><input id="end-date" type="date" required></div></label>
+        <label class="field"><span>出行人数 <b>*</b></span><div class="input-shell"><span class="field-icon">♧</span><input id="party-size" type="number" min="1" max="12" value="2" required><small>人</small></div></label>
+        <label class="field"><span>全程总预算 <b>*</b></span><div class="input-shell"><span class="field-icon">¥</span><input id="budget" type="number" min="100" max="100000" value="5000" required><small>全员合计</small></div></label>
+      </div><div class="preference-picker"><span class="picker-title">旅行偏好 <small>可多选</small></span><div class="preference-tags" role="group" aria-label="旅行偏好"><button type="button" data-preference="美食" aria-pressed="false">美食</button><button type="button" data-preference="自然风光" aria-pressed="false">自然风光</button><button type="button" data-preference="博物馆" aria-pressed="false">博物馆</button><button type="button" data-preference="Citywalk" aria-pressed="false">Citywalk</button><button type="button" data-preference="亲子" aria-pressed="false">亲子</button><button type="button" data-preference="慢节奏" aria-pressed="false">慢节奏</button><button type="button" data-preference="购物" aria-pressed="false">购物</button><button type="button" data-preference="摄影" aria-pressed="false">摄影</button><button type="button" data-preference="高铁往返" aria-pressed="false">高铁往返</button></div></div><label class="field custom-field"><span>自定义要求 <small>可选</small></span><textarea id="custom-requirements" maxlength="300" rows="2" placeholder="例如：带老人出行，少走路；每天 10 点后出发；需要素食餐厅"></textarea></label><label class="remember-choice"><input type="checkbox" id="remember-prefs">在此浏览器记住偏好标签，下次自动填入</label>
+      <div class="memory-bar">
+        <div><label class="remember-choice"><input id="memory-enabled" type="checkbox">启用跨会话记忆</label>
+          <p>偏好保存在本机。在线规划会将相关偏好发给模型，并从你的要求中学习长期习惯。</p>
+        </div>
+        <button type="button" id="memory-open">管理记忆</button>
+      </div>
+      <div class="form-bottom"><div class="quick-examples"><span>试试：</span><button type="button" data-preset="成都">成都美食漫游</button><button type="button" data-preset="高密">高密文化慢游</button></div><button class="primary-btn" id="generate-btn" type="submit">生成我的行程 <span>↗</span></button></div><button class="showcase-btn" id="showcase-trip-btn" type="button">无需密钥，打开完整示例行程 ↗</button><a class="showcase-btn one-liner" href="demo.html">一句话生成行程 ↗</a><p class="form-footnote">已收录成都和高密 · 其他城市可查询高德或开放地图 · 公布票价与其他估算分开显示</p><div class="team-progress" id="plan-progress" hidden role="status"></div></form>
+    </div></section>
+    </section>
+    <section class="workspace container" id="itinerary"><div class="workspace-heading"><div><span class="section-kicker">YOUR ITINERARY</span><h2>行程工作台 <span class="heading-spark">✳</span></h2><p>按天查看安排，随时告诉助手你想怎么改。</p></div><button class="text-btn" id="new-trip-btn">＋ 新建行程</button></div>
+      <div class="workspace-grid"><aside class="side-panel"><div class="panel-title"><span class="panel-icon">◫</span><h3>我的行程</h3></div><div id="trip-list" class="trip-list"><div class="empty-small">还没有保存的行程。<br>从上方创建第一趟旅行吧。</div></div><div class="side-tip"><span>✦</span><div><strong>规划小贴士</strong><p>先生成初稿，再通过自然语言逐步调整，更容易得到适合自己的节奏。</p></div></div></aside>
+        <div class="main-panel" id="main-panel"><div class="empty-state"><div class="empty-art"><span>✈</span><i></i><i></i></div><span class="section-kicker">THE JOURNEY AWAITS</span><h3>你的旅程，从这里开始</h3><p>填写目的地与偏好，即可查看每日时间线、预算明细和可编辑行程。</p><a class="outline-btn" href="#planner">开始规划 <span>↗</span></a><button class="sample-btn" id="sample-trip-btn" type="button">先看看成都示例 →</button></div></div>
+      </div>
+    </section>
+    <section class="how-section" id="how"><div class="container"><span class="section-kicker">HOW IT WORKS</span><h2>从灵感到出发，只需三步</h2><div class="how-grid"><article><span class="how-no">01</span><div class="how-icon">⌖</div><h3>说出你的想法</h3><p>选择出发地、目的地、日期、人数、偏好与预算。</p></article><article><span class="how-no">02</span><div class="how-icon">▤</div><h3>查看协作结果</h3><p>查看各助手的建议、天气与全程费用。</p></article><article><span class="how-no">03</span><div class="how-icon">✧</div><h3>边聊边调整</h3><p>试试“第二天晚点出发”，核对改动后再应用。</p></article></div></div></section>
+  </main><footer><div class="container footer-inner"><span class="brand"><span class="brand-mark">✦</span>Trip<span class="brand-accent">Agent</span></span><span>让每次出发，都更从容。</span><small>课程演示项目 · 地点、价格与时间请在出行前核对</small></div></footer>
+  <dialog id="memory-dialog" aria-labelledby="memory-title">
+    <header><h2 id="memory-title">旅行记忆</h2><button type="button" id="memory-close" aria-label="关闭记忆管理">×</button></header>
+    <p id="memory-state"></p>
+    <p>仅保存识别出的偏好。在线规划会把相关偏好发给模型，示例行程不读写记忆。清除浏览器数据后，将无法通过此浏览器找回画像。</p>
+    <form id="memory-text-form">
+      <label for="memory-text">用一句话添加偏好</label>
+      <div class="memory-row"><input id="memory-text" maxlength="300" placeholder="我不吃辣，平时喜欢逛博物馆" required><button>提取并保存</button></div>
+    </form>
+    <form id="memory-edit">
+      <label for="memory-key">手动添加或更正</label>
+      <div class="memory-row"><select id="memory-key" aria-label="偏好类别"></select><select id="memory-value" aria-label="偏好内容"></select><button>保存</button></div>
+    </form>
+    <div class="memory-heading"><h3>我的偏好</h3><button type="button" id="memory-clear">清空记忆</button></div>
+    <div id="memory-items"></div>
+    <div id="memory-status" role="status"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script><script src="api.js?v=2" defer></script><script src="facts-ui.js?v=5" defer></script><script src="local-store.js?v=13" defer></script><script src="memory.js" defer></script><script src="ai-integration.js?v=16" defer></script><script src="vendor/leaflet/leaflet.js" defer></script><script src="route-map.js?v=7" defer></script><script src="quota.js" defer></script>
+</body></html>

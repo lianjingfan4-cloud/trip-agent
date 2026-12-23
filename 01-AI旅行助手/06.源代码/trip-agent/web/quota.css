@@ -1,0 +1,28 @@
+/* Per-visitor AI quota strip for 环游 / Trip Agent. */
+.quota-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;
+  margin:0 0 18px;padding:10px 14px;border:1px solid #9fd4ff3b;border-radius:12px;
+  background:linear-gradient(110deg,#0c2038e6,#123657d9);color:#dbeafe;
+  font-family:'DM Sans','Noto Sans SC',sans-serif;font-size:12px;line-height:1.5;
+  box-shadow:0 10px 30px #00122733;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.quota-bar[hidden]{display:none!important}
+.quota-title{display:flex;align-items:center;gap:7px;font-weight:700;color:#fff;letter-spacing:.04em;font-size:12px;white-space:nowrap}
+.quota-dot{width:6px;height:6px;border-radius:50%;background:#62e6c5;box-shadow:0 0 9px #62e6c5;flex:0 0 auto}
+.quota-bar.blocked .quota-dot{background:#ffb86b;box-shadow:0 0 9px #ffb86b}
+.quota-metrics{display:flex;gap:6px;flex-wrap:wrap}
+.quota-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border:1px solid #a5d1ff2e;border-radius:999px;background:#ffffff0d;color:#bcd6ef;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.quota-chip b{color:#fff;font-weight:700}
+.quota-chip.zero{border-color:#ffb86b66;background:#ffb86b14;color:#ffd6a3}
+.quota-chip.zero b{color:#ffd6a3}
+.quota-reset{margin-left:auto;color:#9ebbd6;font-size:11px;white-space:nowrap}
+.quota-hint{flex:1 1 100%;margin:0;font-size:11px;color:#8daecb;line-height:1.65}
+.quota-bar.blocked{background:linear-gradient(110deg,#2b1c0ee6,#3a2a1ad9);border-color:#ffb86b59}
+.quota-bar.blocked .quota-reset{color:#ffd2a1}
+.quota-bar.is-offline{border-color:#ffb86b44}
+.quota-bar.is-offline .quota-dot{background:#ffb86b;box-shadow:none}
+@media(max-width:650px){
+  .quota-bar{gap:6px 8px;padding:9px 11px;margin-bottom:14px}
+  .quota-reset{margin-left:0;flex:1 1 100%;white-space:normal}
+  .quota-hint{font-size:10.5px}
+}

@@ -1,0 +1,8 @@
+{
+  "source_baseline": "b14b68d",
+  "checked_baseline": "c7db93c",
+  "summary": "3天2人成都美食Citywalk，控制住宿与餐饮，往返高铁占大头，总费用估算4710元，留300元机动。",
+  "structured_total": 4230,
+  "expected": "rejected",
+  "observed_error": "规划说明里的合计 4710 元与分项计算的 4230 元不一致"
+}

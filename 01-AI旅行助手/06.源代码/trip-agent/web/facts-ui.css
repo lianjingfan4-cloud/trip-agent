@@ -1,0 +1,43 @@
+.facts-card{margin:22px 0;padding:24px;background:#f5f8ff;border:1px solid #dbe5f5;border-radius:20px;color:#22334e;font-size:14px;line-height:1.7}.facts-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.facts-card h4{font-size:20px;margin:5px 0 12px}.facts-kicker{color:#5574a6;font-size:11px;letter-spacing:2px}.facts-item{padding:16px 0;border-top:1px solid #dce4f1}.facts-item p{margin:6px 0}.facts-card a{color:#295faf;text-decoration:underline;overflow-wrap:anywhere}.facts-badge{display:inline-block;margin-left:8px;border-radius:6px;background:#e4ecfa;color:#3b5882;padding:1px 7px;font-size:11px}.facts-badge.verified{background:#dcefe5;color:#246b4d}.facts-badge.pending{background:#fff0d5;color:#85601b}.facts-muted,.facts-card small{color:#67778c}.facts-budget{padding:12px;background:#fff;border-radius:10px}.facts-card button,.facts-dialog button{border:1px solid #c6d5ea;background:white;color:#2a4f84;padding:10px 14px;border-radius:10px;cursor:pointer}.facts-card button:disabled{opacity:.6}.facts-dialog{width:min(540px,calc(100% - 32px));border:1px solid #d5e1f3;border-radius:22px;padding:28px;line-height:1.8;color:#22334e}.facts-dialog::backdrop{background:#142a4e80;backdrop-filter:blur(4px)}.facts-dialog h3{font-size:23px;line-height:1.5}.facts-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}.facts-dialog .facts-primary{background:#285eaa;color:#fff;border-color:#285eaa}@media(max-width:600px){.facts-card{padding:17px}.facts-heading{align-items:flex-start;flex-direction:column}}
+.merchant-detail{margin:7px 0;padding-left:10px;border-left:2px solid #a2d1ca;font-size:12px;line-height:1.65;color:#3b625d;min-width:0;overflow-wrap:anywhere;font-weight:400}
+.fare-detail{border-color:#abccec;color:#395976}
+.merchant-detail p,.essential-row .merchant-detail p{color:inherit;font-size:12px;line-height:1.6;margin:3px 0;font-weight:400}
+.merchant-detail a,.walk-detail summary{color:#286299;font-weight:600;text-underline-offset:3px}
+.merchant-detail details{margin-top:5px}
+.merchant-detail summary,.walk-detail summary{cursor:pointer;font-size:12px}
+.walk-detail{margin-top:12px;background:#f1f7fd;border:1px solid #dbe9f8;padding:11px 15px;border-radius:10px;overflow-wrap:anywhere}
+.walk-detail p{font-size:13px;line-height:1.75;color:#395976;white-space:pre-line;margin:7px 0 0}
+.fare-editor{margin:10px 0 4px;font-size:13px;color:#395976}
+.fare-editor summary{cursor:pointer;font-weight:600}
+.fare-editor form,.fare-editor label{display:grid;gap:7px;min-width:0;margin:6px 0}
+.fare-editor input{width:100%;min-width:0;border:1px solid #b9cddd;padding:8px 10px;border-radius:7px;background:#fff;color:#18364d;font:inherit}
+.fare-editor output{font-size:12px;line-height:1.6}
+.fare-editor button{justify-self:start;border:0;padding:7px 12px;background:#215c78;border-radius:7px;color:#fff;cursor:pointer;font:inherit}
+
+.facts-overview{margin:0 0 18px;padding:16px;border:1px solid #dbe5f5;border-radius:14px;background:linear-gradient(135deg,#fff 0%,#f0f6ff 100%)}
+.facts-overview h4{margin:4px 0 8px;font-size:18px}
+.facts-summary{margin:7px 0;color:#2c3d58}
+.facts-item-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.facts-item-head strong{font-size:15.5px}
+.facts-sub{margin:3px 0 6px!important;color:#60728d;font-size:12.5px}
+.facts-links{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.facts-link{display:inline-flex;align-items:center;border:1px solid #c5d5ee;background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;line-height:1.6;color:#285eaa!important;text-decoration:none!important;transition:background .16s,border-color .16s}
+.facts-link:hover{background:#eaf2ff;border-color:#8eafe0}
+.facts-link.kind-social_search{border-color:#f0c5c9;background:#fff7f7;color:#a93e49!important}
+.facts-link.kind-map{border-color:#bfdfcf;background:#f5fcf8;color:#236b4c!important}
+.facts-link.kind-encyclopedia{border-color:#d8d0ef;background:#faf8ff;color:#59469b!important}
+.facts-source-line{font-size:12.5px;color:#566b88;margin:4px 0!important}
+.place-name-link{color:inherit;text-decoration:underline;text-decoration-color:#9cb9e4;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.place-name-link:hover{color:#1c4f98;text-decoration-color:#1c4f98}
+.place-inline-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:7px 0 4px;padding:8px 10px;border-left:3px solid #b8d3f5;border-radius:0 9px 9px 0;background:#f3f8ff;color:#425a7b;font-size:12.5px;line-height:1.65}
+.place-inline-intro{flex:1 1 260px;min-width:0}
+.place-inline-links{display:inline-flex;flex-wrap:wrap;gap:4px}
+.place-inline-links .facts-link{padding:1px 7px;font-size:11px}
+
+/* AMap place cards: real photos and rating chips (facts-ui v3). */
+.facts-photos{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:10px 0 6px}
+.facts-photos a{display:block;width:118px;height:78px;border-radius:10px;overflow:hidden;border:1px solid #dbe5f5;background:#eef4fc;line-height:0;flex:0 0 auto}
+.facts-photos img{width:118px;height:78px;object-fit:cover;display:block}
+.facts-photos a:hover{border-color:#7da7e0;box-shadow:0 2px 8px #2a5c9a26}
+.facts-photos small{flex:1 1 150px;color:#67778c;font-size:11px;line-height:1.55}
+@media(max-width:600px){.facts-photos a,.facts-photos img{width:96px;height:64px}}

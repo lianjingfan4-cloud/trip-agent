@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2136">
+  <meta name="description" content="Trip Agent 一句话旅行 Demo：输入一句自然语言，生成可视化行程、预算、检查结果与可分享链接。">
+  <title>Trip Agent · 一句话旅行 Demo</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo.css?v=2">
+  <link rel="stylesheet" href="facts-ui.css?v=5">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="route-map.css?v=7">
+  <link rel="stylesheet" href="quota.css">
+  <style>
+    .sample-only{border:none;background:transparent;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+    .progress-head strong{min-width:0;overflow-wrap:anywhere}
+    .progress-time{white-space:nowrap}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#wish">跳到输入框</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Trip Agent 首页"><span class="brand-mark">✦</span>Trip<span class="brand-accent">Agent</span></a>
+    <nav class="topnav" aria-label="主导航">
+      <a href="index.html" class="nav-ghost">完整工作台 <span aria-hidden="true">↗</span></a>
+      <span class="ai-pill ai-checking" id="ai-status" title="正在检查服务状态"><i aria-hidden="true"></i><span>检查连接…</span></span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-glow glow-a" aria-hidden="true"></div>
+      <div class="hero-glow glow-b" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="spark">✦</span> AI TRAVEL COPILOT <span class="sep">/</span> ONE SENTENCE DEMO</p>
+          <h1>把想去的地方，<br><em>说成一张行程单。</em></h1>
+          <p class="lede">不用填表。告诉我从哪出发、想去哪、玩几天、几个人、预算多少——<strong>Trip Agent</strong> 会把一句话变成有吃有住、算得清钱、还能继续改的旅行计划。</p>
+          <ul class="proof-list" aria-label="功能特点">
+            <li><b>01</b><span>说人话</span><small>自然语言 → 结构化需求</small></li>
+            <li><b>02</b><span>看行程</span><small>时间线 · 预算图 · 核对项</small></li>
+            <li><b>03</b><span>接着改</span><small>进入完整工作台继续 Copilot</small></li>
+          </ul>
+        </div>
+        <div class="route-art" aria-hidden="true">
+          <svg viewBox="0 0 440 330" role="img">
+            <defs>
+              <linearGradient id="routeLine" x1="0" x2="1">
+                <stop offset="0" stop-color="#5cd4d0"/><stop offset="1" stop-color="#ffb36b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="334" cy="78" r="60" class="art-sun"></circle>
+            <circle cx="334" cy="78" r="92" class="art-ring"></circle>
+            <path d="M56 266 C120 170, 178 258, 240 180 S350 97, 380 122" class="art-route"/>
+            <circle cx="56" cy="266" r="7" class="art-pin pin-a"></circle>
+            <circle cx="380" cy="122" r="8" class="art-pin pin-b"></circle>
+            <text x="22" y="310" class="art-label">SHANGHAI</text>
+            <text x="350" y="160" class="art-label">CHENGDU</text>
+            <g class="art-plane" transform="translate(237 174) rotate(-34)">
+              <path d="M-14 0 L14 0 M0 -15 L7 0 L0 15 M7 0 L19 -5 M7 0 L18 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="38" y="60" class="art-note">3 days · 2 people</text>
+            <text x="38" y="84" class="art-note small">¥5,000 · one sentence</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="quota-bar" id="quota-bar" hidden>
+          <div class="quota-title"><span class="quota-dot" aria-hidden="true"></span><span>环游额度</span></div>
+          <div class="quota-metrics" aria-live="polite"></div>
+          <span class="quota-reset" data-q="reset"></span>
+          <p class="quota-hint" data-q="hint"></p>
+        </div>
+        <form class="composer" id="wish-form" novalidate>
+          <label class="sr-only" for="wish">用一句话描述你的旅行</label>
+          <div class="composer-head">
+            <span class="prompt-mark" aria-hidden="true">✦</span>
+            <span>用一句话告诉我，你想去哪？</span>
+            <span class="char-count" id="char-count">0 / 300</span>
+          </div>
+          <textarea id="wish" name="wish" rows="3" maxlength="300" autocomplete="off" placeholder="例如：我想从上海去成都玩3天，2个人，预算5000，不想早起，喜欢美食和 Citywalk"></textarea>
+          <div class="composer-foot">
+            <span class="shortcut"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 换行</span>
+            <button type="submit" class="generate-btn" id="submit-wish"><span>生成我的行程</span><i aria-hidden="true">→</i></button>
+          </div>
+        </form>
+        <div class="examples" id="examples" aria-label="示例输入">
+          <span class="examples-label">点选示例填入上方</span>
+          <button type="button" data-wish="我想从上海去成都玩3天，2个人，预算5000，不想早起，喜欢美食和 Citywalk">上海 → 成都 · 3天 · 5000</button>
+          <button type="button" data-wish="从高密出发，在高密玩2天，1个人，预算2000，喜欢文化，慢节奏">高密 · 2天 · 文化慢游</button>
+          <button type="button" data-wish="从高密出发，在高密玩10天，1个人，预算10000，慢节奏">高密 · 10天 · 覆盖检查</button>
+        </div>
+      </div>
+      <div class="hero-footnote">
+        <span>成都和高密有本地清单，其他城市可联网查开放地图。在线生成会多次调用模型并按量计费。</span>
+        <button type="button" class="sample-only" id="sample-only">只看本地样例</button>
+        <label id="profile-option" hidden><input type="checkbox" id="use-profile"> 本次在线生成时使用工作台记忆，将相关偏好发给模型并学习新偏好</label>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" hidden aria-live="polite">
+      <div class="progress-panel" id="progress" hidden>
+        <div class="progress-head"><span class="spinner" aria-hidden="true"></span><strong id="progress-title">正在听懂你的旅行愿望…</strong><span class="progress-time" id="progress-time">用时 0s</span></div>
+        <div class="progress-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="parsed" id="parsed" hidden></div>
+      <div class="error-banner" id="error-banner" hidden role="alert"></div>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Trip Agent · 一句话旅行 Demo · 课程项目</span>
+    <span>公布票价与核对时间见来源面板，房源、班次及其余费用仍为估算。</span>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="color:#fff;text-align:center;padding:20px">这个演示需要启用 JavaScript。</p></noscript>
+  <script src="config.js"></script>
+  <script src="api.js?v=2" defer></script>
+  <script src="wish.js?v=2" defer></script>
+  <script src="facts-ui.js?v=5" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="route-map.js?v=7" defer></script>
+  <script src="demo.js?v=7" defer></script>
+  <script src="quota.js" defer></script>
+</body>
+</html>

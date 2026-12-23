@@ -1,0 +1,2 @@
+# Last LangGraph 1.2 release compatible with Python 3.10.
+langgraph==1.2.25

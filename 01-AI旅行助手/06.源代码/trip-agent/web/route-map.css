@@ -1,0 +1,41 @@
+.route-card{margin:28px 0 22px;padding:22px;border:1px solid #dce8f7;border-radius:14px;background:linear-gradient(135deg,#f9fcff,#eef6ff)}
+.route-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.route-heading h4{margin:6px 0 5px;color:#183b61;font-size:19px}
+.route-heading p{margin:0;color:#708aa5;font-size:12px;line-height:1.5}
+.route-open{border:0;border-radius:8px;background:#3178ca;color:#fff;box-shadow:0 7px 15px #3178ca2b;padding:10px 14px;white-space:nowrap;font-size:12px;font-weight:700}
+.route-open:hover{background:#245eab;transform:translateY(-2px)}
+.route-body{margin-top:18px}
+.route-body[hidden]{display:none}
+.route-canvas{height:390px;z-index:0;border:1px solid #d5e2f0;border-radius:10px;background:#e7f0f8;overflow:hidden}
+.route-summary{margin-top:10px;color:#3d6894;font-size:12px;font-weight:600;line-height:1.5}
+.route-disclaimer{margin:12px 0 0;color:#8295aa;font-size:11px;line-height:1.6}
+.route-pin-wrap{background:transparent;border:0}
+.route-card .leaflet-marker-icon.route-pin-wrap{pointer-events:none}
+.route-pin-wrap .route-pin{pointer-events:auto;cursor:pointer;position:relative;box-sizing:border-box}
+.route-pin-wrap:focus-visible .route-pin{outline:3px solid #174775}
+.route-stem{position:absolute;left:15px;top:14px;height:2px;background:#334d64;transform-origin:left center;box-shadow:0 0 0 1px #fffd}
+.route-stem::before{content:"";position:absolute;left:-4px;top:-3px;border-radius:50%;width:6px;height:6px;border:1px solid #fff;background:#334d64}
+.route-pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:3px solid #fff;border-radius:50%;background:#3075c8;color:white;font:700 12px Arial,sans-serif;box-shadow:0 2px 9px #123b6780}
+.route-card .leaflet-container{font-family:inherit}
+.route-card .leaflet-popup-content{font-size:12px;line-height:1.6}
+@media(max-width:650px){.route-card{padding:16px;margin:23px 0}.route-heading{align-items:flex-start}.route-heading h4{font-size:17px}.route-heading p{max-width:200px}.route-open{padding:9px 10px}.route-canvas{height:310px}}
+.route-canvas[hidden],.route-mode[hidden]{display:none}
+.route-card .route-canvas{margin-top:12px;isolation:isolate;background-color:#e8eef4}
+.route-card .route-amap{height:auto;aspect-ratio:8 / 5;min-height:250px;max-width:960px;margin-inline:auto}
+.route-card .leaflet-popup-close-button{scroll-margin-top:100px}
+.route-card .route-canvas.schematic{background:repeating-linear-gradient(0deg,#dbe5ef 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#dbe5ef 0 1px,#f4f8fc 1px 24px)}
+.route-card .route-mode{display:flex;gap:3px;background:#e1ebf7;border-radius:10px;padding:4px;width:fit-content;max-width:100%}
+.route-mode button,.route-stops button{cursor:pointer;font:inherit;font-size:12px;border:0;border-radius:7px;color:#365b81;background:transparent;padding:6px 12px}
+.route-mode button[aria-pressed=true]{color:#1d5794;background:#fff;font-weight:700;box-shadow:0 2px 4px #23467115}
+.route-stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));list-style:none;margin:10px 0 0;padding:0;gap:8px}
+.route-stops li{min-width:0;background:#fff;border-radius:9px;border:1px solid #dae6f2;padding:8px 11px}
+.route-stops button{font-size:13px;line-height:1.55;font-weight:600;display:block;width:100%;overflow-wrap:anywhere;text-align:left;padding:0;color:#215e9c}
+.route-stops button:hover{text-decoration:underline}
+.route-stops small{display:block;font-size:11px;margin-top:3px;color:#526984}
+.route-stops .route-food{color:#9a501c}.route-pin.route-food{background:#b46324}
+.route-stops .route-hotel{color:#146957}.route-pin.route-hotel{background:#178474}
+.route-card button:disabled{cursor:default;transform:none;opacity:.7}
+.route-card .leaflet-popup-content{overflow-wrap:anywhere}
+.route-card .leaflet-container img.leaflet-image-layer{max-width:none!important}
+.route-card .route-mode[hidden]{display:none}
+@media(max-width:540px){.route-card{padding:12px}.route-heading{gap:8px}.route-heading h4{font-size:16px}.route-open{padding:9px;font-size:12px}.route-canvas{height:270px}.route-heading .section-kicker{font-size:10px}.route-stops{grid-template-columns:1fr}}

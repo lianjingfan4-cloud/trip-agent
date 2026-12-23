@@ -1,0 +1,42 @@
+[
+  {
+    "checked_at": "2026-12-23T08:36:42.663757+00:00",
+    "requested_date": "2026-12-30",
+    "url": "https://trains.ctrip.com/webapp/train/list?ticketType=0&dStation=%E4%B8%8A%E6%B5%B7&aStation=%E6%88%90%E9%83%BD&dDate=2026-12-30&trainsType=gaotie-dongche&highSpeedOnly=0",
+    "http_status": 200,
+    "returned_expected_date": true,
+    "displayed_train_count": 21,
+    "verification_page": false,
+    "sample": {
+      "depart_time": "11:08",
+      "depart_station": "上海虹桥",
+      "duration": "9时5分",
+      "train_number": "G706",
+      "arrive_time": "20:13",
+      "arrive_station": "成都东",
+      "displayed_second_class_price_cny": "957"
+    },
+    "inventory_verified": false,
+    "payment_price_verified": false
+  },
+  {
+    "checked_at": "2026-12-23T08:36:43.146097+00:00",
+    "requested_date": "2026-12-31",
+    "url": "https://trains.ctrip.com/webapp/train/list?ticketType=0&dStation=%E4%B8%8A%E6%B5%B7&aStation=%E6%88%90%E9%83%BD&dDate=2026-12-31&trainsType=gaotie-dongche&highSpeedOnly=0",
+    "http_status": 200,
+    "returned_expected_date": true,
+    "displayed_train_count": 21,
+    "verification_page": false,
+    "sample": {
+      "depart_time": "11:08",
+      "depart_station": "上海虹桥",
+      "duration": "9时5分",
+      "train_number": "G706",
+      "arrive_time": "20:13",
+      "arrive_station": "成都东",
+      "displayed_second_class_price_cny": "957"
+    },
+    "inventory_verified": false,
+    "payment_price_verified": false
+  }
+]
