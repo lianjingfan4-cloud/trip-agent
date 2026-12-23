@@ -128,6 +128,12 @@ class CopilotValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "全部费用估算为 0"):
             server.check_budget([item], 1000)
 
+    def test_summary_total_must_match_structured_cost(self):
+        with self.assertRaisesRegex(ValueError, "不一致"):
+            server.validate_summary_total("全程按2人合计约4540元规划，预留余量。", 4680)
+        server.validate_summary_total("全程按2人合计约4680元规划，预留余量。", 4680)
+        server.validate_summary_total("全程预算控制在5000元以内。", 4680)
+
     def test_wrong_travel_leg_direction_is_retried_then_rejected(self):
         first = complete_day(1)
         first["travel_legs"][0]["from"] = "北京"

@@ -332,6 +332,21 @@ def deepseek(messages: list[dict], timeout: float | None = None) -> dict:
     return result
 
 
+SUMMARY_TOTAL_CLAIM = re.compile(r"(?:合计|总计|总共|总花费|总费用|总估算|一共)([^。；\n]{0,12}?)(\d[\d,]{2,6})\s*元")
+
+
+def validate_summary_total(summary: str, total: int) -> None:
+    """A model-written total in prose must agree with the structured cost sum."""
+    for match in SUMMARY_TOTAL_CLAIM.finditer(summary):
+        between = match.group(1)
+        following = summary[match.end():match.end() + 3]
+        if any(word in between or word in following for word in ("预算", "控制在", "以内", "不超过", "上限")):
+            continue
+        claimed = int(match.group(2).replace(",", ""))
+        if abs(claimed - total) > max(50, round(total * 0.01)):
+            raise ValueError(f"规划说明里的合计 {claimed} 元与分项计算的 {total} 元不一致")
+
+
 def generate(data: dict) -> dict:
     origin = text(data.get("origin"), 40, "出发城市")
     destination = text(data.get("destination"), 40, "目的地")
@@ -351,14 +366,15 @@ def generate(data: dict) -> dict:
               '"meals":[{"meal_type":"午餐","time":"12:30","place":"...","description":"...","cost":100}],'
               '"lodging":{"name":"市中心经济型酒店","area":"...","description":"建议住在地铁站附近，具体房源待核实","cost":300},'
               '"travel_legs":[{"phase":"去程","mode":"高铁","from":"...","to":"...","description":"建议预留车程，实际班次待查","cost":400,"duration_minutes":180}]}],'
-              '"summary":"一句话说明规划思路"}。'
+              '"summary":"一句话说明规划思路（不要写金额数字，费用以结构化字段为准）"}。'
               f"days 必须恰好有 {duration} 项，day 从 1 连续编号。第1天安排去程，最后1天安排返程；"
               "如果出发城市与目的地相同，往返交通可为空。除最后一天外，每天必须有 lodging；最后一天 lodging 必须为 null。"
               f"所有 cost 和 transport_cost 均为 {party_size} 人合计，且费用总和不得超过 {budget} 元。"
               "活动与用餐时间不得重叠（每餐至少预留 60 分钟）；活动不得跨越午夜。"
               f"去程 travel_legs 的 from 必须是「{origin}」、to 必须是「{destination}」，只放在第 1 天；"
               f"返程 from 必须是「{destination}」、to 必须是「{origin}」，只放在最后一天。"
-              "不要提供未经核实的具体酒店房价、车票价或车次，把金额写成规划估算。")
+              "不要提供未经核实的具体酒店房价、车票价或车次，把金额写成规划估算。"
+              "summary 只概括路线与节奏，不要写总花费或分项金额，避免文字与结构化费用不一致。")
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
     deadline = time.monotonic() + MODEL_BUDGET
     for attempt in range(2):
@@ -376,6 +392,7 @@ def generate(data: dict) -> dict:
             checks["items"] = build_check_items(days, budget, checks["estimated_cost"], origin=origin,
                 destination=destination, duration=duration, complete_plan=True)
             summary = text(result.get("summary", "已根据偏好生成行程"), 160, "规划说明")
+            validate_summary_total(summary, checks["estimated_cost"])
             return {"days": days, "summary": summary, "checks": checks, "model": MODEL}
         except ModelFatal:
             raise
