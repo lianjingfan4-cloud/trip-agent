@@ -2,58 +2,271 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0e2542"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Trip Agent · 智能旅行规划助手</title>
-  <link rel="stylesheet" href="facts-ui.css?v=5">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="reference-home.css"><link rel="stylesheet" href="design-polish.css?v=2"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="route-map.css?v=7"><link rel="stylesheet" href="copilot.css?v=3"><link rel="stylesheet" href="planner-upgrades.css?v=2"><link rel="stylesheet" href="team.css?v=4"><link rel="stylesheet" href="quota.css">
+  <meta name="theme-color" content="#efe7d9">
+  <meta name="description" content="环游 · 范连璟的旅行手记：和六位分工不同的助手一起，把想去的地方写成一份有天气、有预算、有来源的行程。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>环游 · 智旅汇 · 范连璟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="travel-look.js?v=1"></script>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="site-theme.css?v=1">
 </head>
-<body>
-  <header class="site-header"><div class="nav container">
-    <a class="brand" href="#home" aria-label="Trip Agent 首页"><span class="brand-mark">✦</span><span>Trip<span class="brand-accent">Agent</span></span></a>
-    <nav aria-label="主导航"><a href="demo.html">一句话体验</a><a href="#planner">开始规划</a><a href="#itinerary">我的行程</a><a href="#how">使用指南</a></nav>
-    <span class="nav-tag"><i class="status-dot"></i> 本地演示模式</span>
-  </div></header>
+<body class="trip-journal trip-home">
+  <a class="skip-link" href="#planner">跳到规划表单</a>
+
+  <header class="site-header">
+    <div class="nav container">
+      <a class="brand" href="index.html" aria-label="环游 · 范连璟">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">范连璟</span>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-mod">环游</span>
+        <span class="brand-en" aria-hidden="true">TRAVEL JOURNAL</span>
+      </a>
+      <nav class="topnav" aria-label="环游导航">
+        <a href="#planner">开始规划</a>
+        <a href="#itinerary">行程手记</a>
+        <a href="#how">怎么用</a>
+        <a href="demo.html">一句话旅行 <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="nav-right">
+        <button class="light-btn" id="light-toggle" type="button" aria-expanded="false" aria-controls="light-pop">
+          <span class="light-ico" aria-hidden="true"></span><span>换光</span><span class="light-now" id="light-now">纸</span>
+        </button>
+        <span class="nav-tag"><i class="status-dot"></i> 正在检查服务…</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="light-pop" id="light-pop" hidden>
+    <div class="light-pop-head"><span class="light-pop-kicker">LIGHT</span><strong>换一种光</strong></div>
+    <div class="light-opts" role="group" aria-label="页面光色">
+      <button type="button" data-light="auto"><i class="lo-dot lo-auto" aria-hidden="true"></i>随站</button>
+      <button type="button" data-light="paper"><i class="lo-dot lo-paper" aria-hidden="true"></i>纸</button>
+      <button type="button" data-light="night"><i class="lo-dot lo-night" aria-hidden="true"></i>夜</button>
+      <button type="button" data-light="mist"><i class="lo-dot lo-mist" aria-hidden="true"></i>雾</button>
+    </div>
+    <p class="light-pop-note" id="light-note">默认跟随站内配色；没有记录时用纸色。</p>
+  </div>
+
   <main id="home">
-    <section class="hero"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-lines"></div>
-      <div class="container hero-inner"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT JOURNEY STARTS HERE</div>
-        <h1>Trip Agent <em>智旅汇</em></h1>
-        <p class="hero-sub">让旅行从这里开启<br>从景点到食宿，多个助手一起规划行程。<br>修改计划，也只需说出你的想法。</p>
-        <div class="hero-pills"><span>✦ 个性化规划</span><span>✦ 对话式调整</span><span>✦ 清晰预算</span></div>
-      </div>
-      <div class="earth-stage" aria-hidden="true"></div>
-      <div class="hero-stats"><div><strong>06</strong><span>专业分工</span></div><div><strong>10</strong><span>最多规划天数</span></div><div><strong>02</strong><span>导出格式</span></div></div>
-      <div class="hero-index">01 / PLAN · EXPLORE · REFINE</div>
-    <section class="planner-wrap container" id="planner"><div class="planner-card">
-      <div class="quota-bar" id="quota-bar" hidden>
-        <div class="quota-title"><span class="quota-dot" aria-hidden="true"></span><span>环游额度</span></div>
-        <div class="quota-metrics" aria-live="polite"></div>
-        <span class="quota-reset" data-q="reset"></span>
-        <p class="quota-hint" data-q="hint"></p>
-      </div>
-      <div class="card-top"><div><span class="section-kicker">PLAN YOUR TRIP</span><h2>下一站，去哪儿？</h2><p>结合逐日天气、人数和预算安排游览与食宿。</p></div><span class="step-chip">01 / 创建行程</span></div>
-      <form id="plan-form"><div class="form-grid">
-        <label class="field"><span>出发城市 <b>*</b></span><div class="input-shell"><span class="field-icon">↗</span><input id="origin" placeholder="例如：上海" maxlength="40" required></div></label>
-        <label class="field"><span>目的地 <b>*</b></span><div class="input-shell"><span class="field-icon">⌖</span><input id="destination" placeholder="例如：成都" maxlength="40" required></div></label>
-        <label class="field"><span>出发日期 <b>*</b></span><div class="input-shell"><span class="field-icon">▦</span><input id="start-date" type="date" required></div></label>
-        <label class="field"><span>结束日期 <b>*</b></span><div class="input-shell"><span class="field-icon">▦</span><input id="end-date" type="date" required></div></label>
-        <label class="field"><span>出行人数 <b>*</b></span><div class="input-shell"><span class="field-icon">♧</span><input id="party-size" type="number" min="1" max="12" value="2" required><small>人</small></div></label>
-        <label class="field"><span>全程总预算 <b>*</b></span><div class="input-shell"><span class="field-icon">¥</span><input id="budget" type="number" min="100" max="100000" value="5000" required><small>全员合计</small></div></label>
-      </div><div class="preference-picker"><span class="picker-title">旅行偏好 <small>可多选</small></span><div class="preference-tags" role="group" aria-label="旅行偏好"><button type="button" data-preference="美食" aria-pressed="false">美食</button><button type="button" data-preference="自然风光" aria-pressed="false">自然风光</button><button type="button" data-preference="博物馆" aria-pressed="false">博物馆</button><button type="button" data-preference="Citywalk" aria-pressed="false">Citywalk</button><button type="button" data-preference="亲子" aria-pressed="false">亲子</button><button type="button" data-preference="慢节奏" aria-pressed="false">慢节奏</button><button type="button" data-preference="购物" aria-pressed="false">购物</button><button type="button" data-preference="摄影" aria-pressed="false">摄影</button><button type="button" data-preference="高铁往返" aria-pressed="false">高铁往返</button></div></div><label class="field custom-field"><span>自定义要求 <small>可选</small></span><textarea id="custom-requirements" maxlength="300" rows="2" placeholder="例如：带老人出行，少走路；每天 10 点后出发；需要素食餐厅"></textarea></label><label class="remember-choice"><input type="checkbox" id="remember-prefs">在此浏览器记住偏好标签，下次自动填入</label>
-      <div class="memory-bar">
-        <div><label class="remember-choice"><input id="memory-enabled" type="checkbox">启用跨会话记忆</label>
-          <p>偏好保存在本机。在线规划会将相关偏好发给模型，并从你的要求中学习长期习惯。</p>
+    <section class="hero" id="top">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> 环游 · 智旅汇 / 私人旅行手记</div>
+          <h1>先想去哪儿，<br><em>再想怎么去。</em></h1>
+          <p class="hero-sub">把出发地、日期和预算说给六位分工不同的助手听。它们查天气、排路线、核票价，再合力写出一份可以逐日修改的行程。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#planner">开始规划 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="demo.html">只用一句话 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-stats" aria-label="环游概览">
+            <div><strong>06</strong><span>专业分工</span></div>
+            <div><strong>10</strong><span>最多规划天数</span></div>
+            <div><strong>02</strong><span>导出格式</span></div>
+          </div>
         </div>
-        <button type="button" id="memory-open">管理记忆</button>
+
+        <aside class="hero-side" aria-label="行前手记与路线图">
+          <figure class="atlas-plate">
+            <div class="atlas-sheet">
+              <svg class="atlas-svg" viewBox="0 0 520 372" role="img" aria-label="从上海到成都的三日路线示意">
+                <defs>
+                  <pattern id="atlasGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M32 0H0V32" fill="none" stroke="currentColor" stroke-opacity=".07"/>
+                  </pattern>
+                  <linearGradient id="atlasFade" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--t-a1)" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="var(--t-a2)" stop-opacity=".04"/>
+                  </linearGradient>
+                </defs>
+                <rect width="520" height="372" fill="url(#atlasGrid)"/>
+                <circle cx="390" cy="92" r="128" fill="url(#atlasFade)"/>
+                <g class="atlas-rings" fill="none" stroke="currentColor" stroke-opacity=".11">
+                  <circle cx="390" cy="92" r="62" stroke-dasharray="2 7"/>
+                  <circle cx="390" cy="92" r="96"/>
+                  <circle cx="390" cy="92" r="139" stroke-dasharray="1 10"/>
+                </g>
+                <g class="atlas-compass" transform="translate(58 62)" fill="none" stroke="currentColor" stroke-opacity=".45">
+                  <circle r="17" stroke-opacity=".28"/>
+                  <path d="M0-26V26M-26 0H26" stroke-opacity=".22"/>
+                  <path d="M0-17L4.5 0 0 17-4.5 0Z" fill="var(--t-a1)" stroke="none"/>
+                  <text x="0" y="-33" text-anchor="middle" class="atlas-label" fill="currentColor">N</text>
+                </g>
+                <g class="atlas-stamp" transform="translate(444 306) rotate(-9)">
+                  <circle r="35" fill="none" stroke="var(--t-a1)" stroke-width="1.2" stroke-opacity=".65"/>
+                  <circle r="29" fill="none" stroke="var(--t-a1)" stroke-width=".6" stroke-dasharray="2 3" stroke-opacity=".7"/>
+                  <text x="0" y="-2" text-anchor="middle" class="atlas-stamp-main">环游</text>
+                  <text x="0" y="11" text-anchor="middle" class="atlas-stamp-sub">HUANYOU</text>
+                  <text x="0" y="21" text-anchor="middle" class="atlas-stamp-sub">2026</text>
+                </g>
+                <g class="atlas-route-g">
+                  <path class="atlas-route-dotted" d="M76 278 C150 312 176 206 260 206 S360 158 428 124"/>
+                  <path class="atlas-route-draw" pathLength="100" d="M76 278 C150 312 176 206 260 206 S360 158 428 124"/>
+                </g>
+                <g class="atlas-pin atlas-pin-a" transform="translate(76 278)">
+                  <circle r="13" fill="none" stroke="var(--t-a1)" stroke-opacity=".35"/>
+                  <circle r="5" fill="var(--t-a1)"/>
+                  <text x="-2" y="35" text-anchor="middle" class="atlas-city">上海</text>
+                  <text x="-2" y="50" text-anchor="middle" class="atlas-label">SHANGHAI · 31.2°N</text>
+                </g>
+                <g class="atlas-pin atlas-pin-b" transform="translate(428 124)">
+                  <circle r="13" fill="none" stroke="var(--t-a2)" stroke-opacity=".45"/>
+                  <circle r="5" fill="var(--t-a2)"/>
+                  <text x="10" y="36" text-anchor="end" class="atlas-city">成都</text>
+                  <text x="10" y="51" text-anchor="end" class="atlas-label">CHENGDU · 30.6°N</text>
+                </g>
+                <g transform="translate(258 186)" class="atlas-mid">
+                  <rect x="-46" y="-14" width="92" height="28" rx="14" fill="var(--t-card-strong)" stroke="var(--t-line-strong)" stroke-width=".7"/>
+                  <text x="0" y="4" text-anchor="middle" class="atlas-label">3 DAYS · 2 PEOPLE</text>
+                </g>
+                <text x="28" y="354" class="atlas-label" fill="currentColor">FIG. 01 — 上海 → 成都 · 三日 · 两人 · ¥5,000</text>
+              </svg>
+            </div>
+            <figcaption><span>PLATE 01 / 路线示意</span><span>按时间串起每天的停靠点</span></figcaption>
+          </figure>
+          <div class="hero-note">
+            <span class="note-kicker">FIELD NOTE · 行前手记</span>
+            <p class="note-quote">先写下想去的地方，路会慢慢长出来。</p>
+            <p class="note-body">六位助手分头查天气、排路线、核票价，再由你决定哪里该改。每一笔花费都写着来源；拿不准的，就老实标成“待核实”。</p>
+          </div>
+        </aside>
       </div>
-      <div class="form-bottom"><div class="quick-examples"><span>试试：</span><button type="button" data-preset="成都">成都美食漫游</button><button type="button" data-preset="高密">高密文化慢游</button></div><button class="primary-btn" id="generate-btn" type="submit">生成我的行程 <span>↗</span></button></div><button class="showcase-btn" id="showcase-trip-btn" type="button">无需密钥，打开完整示例行程 ↗</button><a class="showcase-btn one-liner" href="demo.html">一句话生成行程 ↗</a><p class="form-footnote">已收录成都和高密 · 其他城市可查询高德或开放地图 · 公布票价与其他估算分开显示</p><div class="team-progress" id="plan-progress" hidden role="status"></div></form>
-    </div></section>
     </section>
-    <section class="workspace container" id="itinerary"><div class="workspace-heading"><div><span class="section-kicker">YOUR ITINERARY</span><h2>行程工作台 <span class="heading-spark">✳</span></h2><p>按天查看安排，随时告诉助手你想怎么改。</p></div><button class="text-btn" id="new-trip-btn">＋ 新建行程</button></div>
-      <div class="workspace-grid"><aside class="side-panel"><div class="panel-title"><span class="panel-icon">◫</span><h3>我的行程</h3></div><div id="trip-list" class="trip-list"><div class="empty-small">还没有保存的行程。<br>从上方创建第一趟旅行吧。</div></div><div class="side-tip"><span>✦</span><div><strong>规划小贴士</strong><p>先生成初稿，再通过自然语言逐步调整，更容易得到适合自己的节奏。</p></div></div></aside>
-        <div class="main-panel" id="main-panel"><div class="empty-state"><div class="empty-art"><span>✈</span><i></i><i></i></div><span class="section-kicker">THE JOURNEY AWAITS</span><h3>你的旅程，从这里开始</h3><p>填写目的地与偏好，即可查看每日时间线、预算明细和可编辑行程。</p><a class="outline-btn" href="#planner">开始规划 <span>↗</span></a><button class="sample-btn" id="sample-trip-btn" type="button">先看看成都示例 →</button></div></div>
+
+    <section class="planner-section" id="planner">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-main">
+            <span class="section-kicker"><i aria-hidden="true"></i>01 / PLAN · 行前登记</span>
+            <h2>下一站，<em>去哪儿？</em></h2>
+          </div>
+          <p class="sec-note">不用一次把计划想满。先写下城市、日期与大致预算，剩下的交给助手，之后再慢慢改。</p>
+        </div>
+
+        <div class="planner-card">
+          <div class="quota-bar" id="quota-bar" hidden>
+            <div class="quota-title"><span class="quota-dot" aria-hidden="true"></span><span>环游额度</span></div>
+            <div class="quota-metrics" aria-live="polite"></div>
+            <span class="quota-reset" data-q="reset"></span>
+            <p class="quota-hint" data-q="hint"></p>
+          </div>
+
+          <form id="plan-form">
+            <div class="form-grid">
+              <label class="field"><span>出发城市 <b>*</b></span><div class="input-shell"><input id="origin" placeholder="例如：上海" maxlength="40" required autocomplete="off"></div></label>
+              <label class="field"><span>目的地 <b>*</b></span><div class="input-shell"><input id="destination" placeholder="例如：成都" maxlength="40" required autocomplete="off"></div></label>
+              <label class="field"><span>出行人数 <b>*</b></span><div class="input-shell"><input id="party-size" type="number" min="1" max="12" value="2" required><small>人</small></div></label>
+              <label class="field"><span>出发日期 <b>*</b></span><div class="input-shell"><input id="start-date" type="date" required></div></label>
+              <label class="field"><span>结束日期 <b>*</b></span><div class="input-shell"><input id="end-date" type="date" required></div></label>
+              <label class="field"><span>全程总预算 <b>*</b></span><div class="input-shell"><input id="budget" type="number" min="100" max="100000" value="5000" required><small>全员合计</small></div></label>
+            </div>
+
+            <div class="preference-picker">
+              <span class="picker-title">旅行偏好 <small>可多选</small></span>
+              <div class="preference-tags" role="group" aria-label="旅行偏好">
+                <button type="button" data-preference="美食" aria-pressed="false">美食</button>
+                <button type="button" data-preference="自然风光" aria-pressed="false">自然风光</button>
+                <button type="button" data-preference="博物馆" aria-pressed="false">博物馆</button>
+                <button type="button" data-preference="Citywalk" aria-pressed="false">Citywalk</button>
+                <button type="button" data-preference="亲子" aria-pressed="false">亲子</button>
+                <button type="button" data-preference="慢节奏" aria-pressed="false">慢节奏</button>
+                <button type="button" data-preference="购物" aria-pressed="false">购物</button>
+                <button type="button" data-preference="摄影" aria-pressed="false">摄影</button>
+                <button type="button" data-preference="高铁往返" aria-pressed="false">高铁往返</button>
+              </div>
+            </div>
+
+            <label class="field custom-field"><span>自定义要求 <small>可选</small></span><textarea id="custom-requirements" maxlength="300" rows="2" placeholder="例如：带老人出行，少走路；每天 10 点后出发；需要素食餐厅"></textarea></label>
+
+            <div class="memory-bar">
+              <div class="memory-bar-copy">
+                <label class="remember-choice"><input id="memory-enabled" type="checkbox">启用跨会话记忆</label>
+                <p>偏好只存在这台浏览器。在线规划时会把相关偏好发给模型，并从你的要求里学习长期习惯。</p>
+              </div>
+              <button type="button" id="memory-open">管理记忆 <span aria-hidden="true">→</span></button>
+            </div>
+            <label class="remember-choice remember-prefs"><input type="checkbox" id="remember-prefs">在此浏览器记住偏好标签，下次自动填入</label>
+
+            <div class="form-bottom">
+              <div class="quick-examples"><span>不知道怎么写？试试</span><button type="button" data-preset="成都">成都美食漫游</button><button type="button" data-preset="高密">高密文化慢游</button></div>
+              <button class="primary-btn" id="generate-btn" type="submit">生成我的行程 <span aria-hidden="true">↗</span></button>
+            </div>
+
+            <div class="showcase-row">
+              <span class="showcase-lead">还没有想好目的地？</span>
+              <button class="showcase-btn" id="showcase-trip-btn" type="button">打开完整示例行程 <span aria-hidden="true">↗</span></button>
+              <a class="showcase-btn one-liner" href="demo.html">一句话生成行程 <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="form-footnote">已收录成都与高密，其他城市会尝试联网查询开放地图；公布票价与估算分开显示，出发前请再核对一次。</p>
+            <div class="team-progress" id="plan-progress" hidden role="status"></div>
+          </form>
+        </div>
       </div>
     </section>
-    <section class="how-section" id="how"><div class="container"><span class="section-kicker">HOW IT WORKS</span><h2>从灵感到出发，只需三步</h2><div class="how-grid"><article><span class="how-no">01</span><div class="how-icon">⌖</div><h3>说出你的想法</h3><p>选择出发地、目的地、日期、人数、偏好与预算。</p></article><article><span class="how-no">02</span><div class="how-icon">▤</div><h3>查看协作结果</h3><p>查看各助手的建议、天气与全程费用。</p></article><article><span class="how-no">03</span><div class="how-icon">✧</div><h3>边聊边调整</h3><p>试试“第二天晚点出发”，核对改动后再应用。</p></article></div></div></section>
-  </main><footer><div class="container footer-inner"><span class="brand"><span class="brand-mark">✦</span>Trip<span class="brand-accent">Agent</span></span><span>让每次出发，都更从容。</span><small>课程演示项目 · 地点、价格与时间请在出行前核对</small></div></footer>
+
+    <section class="workspace" id="itinerary">
+      <div class="container">
+        <div class="workspace-heading">
+          <div class="sec-head-main">
+            <span class="section-kicker"><i aria-hidden="true"></i>02 / YOUR ITINERARY · 行程工作台</span>
+            <h2>你的行程，<em>摊在纸上。</em></h2>
+            <p class="sec-note">按天翻看安排。天气、地图、来源与预算都在同一页；想改哪一段，直接告诉旅伴。</p>
+          </div>
+          <button class="text-btn" id="new-trip-btn" type="button">＋ 新建行程</button>
+        </div>
+        <div class="workspace-grid">
+          <aside class="side-panel">
+            <div class="panel-title"><span class="panel-icon" aria-hidden="true">◫</span><h3>我的行程</h3></div>
+            <div id="trip-list" class="trip-list"><div class="empty-small">还没有保存的行程。<br>写下第一句想去哪儿，它就会出现在这里。</div></div>
+            <div class="side-tip"><span aria-hidden="true">✦</span><div><strong>手记提示</strong><p>先生成初稿，再慢慢改。说清楚想保留什么，比一次写完整更容易得到合适的节奏。</p></div></div>
+          </aside>
+          <div class="main-panel" id="main-panel">
+            <div class="empty-state">
+              <div class="empty-art" aria-hidden="true"><span>✈</span><i></i><i></i></div>
+              <span class="section-kicker">THE JOURNEY AWAITS</span>
+              <h3>第一段旅程，还没落笔。</h3>
+              <p>写下目的地与偏好，这里会出现逐日时间线、预算明细、路线地图与可修改的行程。</p>
+              <a class="outline-btn" href="#planner">开始规划 <span aria-hidden="true">↗</span></a>
+              <button class="sample-btn" id="sample-trip-btn" type="button">先看看成都示例 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-head-main">
+            <span class="section-kicker"><i aria-hidden="true"></i>03 / HOW IT WORKS · 使用指南</span>
+            <h2>从一句话，<em>到一张行程单。</em></h2>
+          </div>
+          <p class="sec-note">不用学会写提示词。把想去的地方说清楚，剩下的交给六位助手，以及你自己的判断。</p>
+        </div>
+        <div class="how-grid">
+          <article><span class="how-no">01</span><div class="how-icon" aria-hidden="true">⌖</div><h3>说出你的想法</h3><p>选择出发地、目的地、日期、人数、偏好与预算；不想填表，也可以直接去「一句话旅行」。</p></article>
+          <article><span class="how-no">02</span><div class="how-icon" aria-hidden="true">▤</div><h3>查看协作结果</h3><p>六位助手分头安排游览、食宿、交通与天气，预算和来源一起摆出来，哪项没核实也写清楚。</p></article>
+          <article><span class="how-no">03</span><div class="how-icon" aria-hidden="true">✧</div><h3>边聊边调整</h3><p>说一句“第二天晚点出发”，先看改动与费用变化，再决定是否应用；也可以手动改某一项。</p></article>
+        </div>
+        <div class="how-foot">
+          <a class="text-link" href="demo.html">去试试一句话旅行 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#top">回到页首 <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="brand"><span class="brand-dot" aria-hidden="true"></span><span>范连璟</span><span class="brand-sep" aria-hidden="true">·</span><span>环游</span></span>
+      <span class="footer-line">先想去哪儿，再想怎么去。</span>
+      <small>行程与偏好只保存在这台浏览器 · 地点、价格与时间请在出行前核对</small>
+    </div>
+  </footer>
+
   <dialog id="memory-dialog" aria-labelledby="memory-title">
     <header><h2 id="memory-title">旅行记忆</h2><button type="button" id="memory-close" aria-label="关闭记忆管理">×</button></header>
     <p id="memory-state"></p>
@@ -71,5 +284,15 @@
     <div id="memory-status" role="status"></div>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="config.js"></script><script src="api.js?v=2" defer></script><script src="facts-ui.js?v=5" defer></script><script src="local-store.js?v=13" defer></script><script src="memory.js" defer></script><script src="ai-integration.js?v=16" defer></script><script src="vendor/leaflet/leaflet.js" defer></script><script src="route-map.js?v=7" defer></script><script src="quota.js" defer></script>
-</body></html>
+
+  <script src="config.js"></script>
+  <script src="api.js?v=2" defer></script>
+  <script src="facts-ui.js?v=5" defer></script>
+  <script src="local-store.js?v=13" defer></script>
+  <script src="memory.js" defer></script>
+  <script src="ai-integration.js?v=16" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="route-map.js?v=7" defer></script>
+  <script src="quota.js" defer></script>
+</body>
+</html>

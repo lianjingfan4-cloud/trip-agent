@@ -96,10 +96,13 @@
       map.fitBounds(bounds,{padding:[32,32], maxZoom:coords.length > 1 ? 17 : 15});
     }
     const segments = route.segments || [{kind:route.kind,path:route.path}];
+    const look = getComputedStyle(document.documentElement);
+    const walkColor = look.getPropertyValue('--t-a1').trim() || '#a3542c';
+    const seqColor = look.getPropertyValue('--t-fg-dim').trim() || '#6a5d4f';
     segments.forEach(s => {
       if (s.path?.length < 2) return;
       const walking = s.kind === 'walking';
-      L.polyline(s.path,{color:walking ? '#1765c9' : '#526684',weight:walking ? 5 : 3,
+      L.polyline(s.path,{color:walking ? walkColor : seqColor,weight:walking ? 4.5 : 3,
         opacity:.9,dashArray:walking ? null : '7,7'}).addTo(map);
     });
     legend.replaceChildren();

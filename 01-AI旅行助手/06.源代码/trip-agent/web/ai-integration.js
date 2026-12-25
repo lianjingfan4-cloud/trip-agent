@@ -283,7 +283,7 @@ function renderCostsAndEssentials(trip) {
 
 function renderCopilotControls(trip) {
   const box = document.querySelector('.assistant-box');
-  box.querySelector('h4').textContent = '✦ Trip Agent Copilot';
+  box.querySelector('h4').textContent = '✦ 环游旅伴 · 修改手记';
   const chips = box.querySelector('.prompt-chips');
   const guards = document.createElement('div');
   guards.className = 'copilot-guards';
@@ -309,7 +309,7 @@ function renderCopilotControls(trip) {
   const history = document.createElement('div');
   history.className = 'copilot-history';
   const entries = (trip.conversation || []).slice(-6);
-  history.innerHTML = `<div class="copilot-history-title">对话记录 <span>${(trip.conversation || []).length / 2 || 0} 轮</span></div>${entries.length ? entries.map(entry => `<div class="copilot-message ${entry.role === 'user' ? 'from-user' : 'from-agent'}"><span>${entry.role === 'user' ? '你' : 'Trip Agent'}</span><p>${esc(entry.text)}</p></div>`).join('') : '<p class="history-empty">生成行程后，在这里提出修改要求，修改建议将先显示供你确认。</p>'}`;
+  history.innerHTML = `<div class="copilot-history-title">对话记录 <span>${(trip.conversation || []).length / 2 || 0} 轮</span></div>${entries.length ? entries.map(entry => `<div class="copilot-message ${entry.role === 'user' ? 'from-user' : 'from-agent'}"><span>${entry.role === 'user' ? '你' : '环游旅伴'}</span><p>${esc(entry.text)}</p></div>`).join('') : '<p class="history-empty">生成行程后，在这里提出修改要求，修改建议将先显示供你确认。</p>'}`;
   guards.after(history);
 };
 
@@ -491,7 +491,11 @@ async function checkProvider() {
     document.querySelector('.form-footnote').textContent = state.ready
       ? (state.provider || '在线服务') + ' · 多次模型调用按量计费 · ' + (state.amap ? '高德地点查询已配置' : state.amap_status === 'invalid_format' ? '高德密钥格式需检查' : '地点待核实') + (state.railway === 'amap' ? ' · 高德铁路参考价' : state.railway ? ' · 火车票查询已配置' : ' · 铁路票价待查') + (state.flight ? ' · 机票查询已配置' : '')
       : '生成新行程需配置 ' + (state.provider || '在线服务') + ' 密钥，可先尝试完整示例。';
-  } catch { tag.textContent = '请检查本地服务'; }
+  } catch {
+    tag.textContent = '离线 · 本机行程仍可看';
+    const foot = document.querySelector('.form-footnote');
+    if (foot) foot.textContent = '在线服务暂时连不上；已保存在本机的行程仍可查看，稍后可再试在线生成。';
+  }
 }
 checkProvider();
 window.addEventListener('focus', checkProvider);

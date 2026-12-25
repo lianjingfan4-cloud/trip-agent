@@ -3,11 +3,11 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const money = value => '¥' + Math.round(Number(value) || 0).toLocaleString('zh-CN');
 const KEY = 'trip-agent-v1';
-const BUDGET_COLORS = {activities:'#e57a5d', meals:'#e9b44c', lodging:'#31837f', transport:'#3c76a5'};
+const BUDGET_COLORS = {activities:'#c26a3d', meals:'#d9a441', lodging:'#4f7f6b', transport:'#5c7f9e'};
 const BUDGET_LABELS = {activities:'景点体验', meals:'餐饮', lodging:'住宿', transport:'交通'};
 const WEATHER_NAMES = code => code == null ? '天气未知' : code === 0 ? '晴' : code <= 3 ? '多云' : code <= 48 ? '雾' : code <= 67 ? '雨' : code <= 77 ? '雪' : code <= 82 ? '阵雨' : code <= 86 ? '阵雪' : code <= 99 ? '雷雨' : '天气未知';
 const WEATHER_ICONS = code => code == null ? '◌' : code === 0 ? '☀️' : code <= 3 ? '⛅' : code <= 48 ? '🌫️' : code <= 67 ? '🌧️' : code <= 77 ? '❄️' : code <= 82 ? '🌦️' : code <= 86 ? '🌨️' : '⛈️';
-const state = {health:false, model:'', provider:'模型服务', parsed:null, trip:null, dayIndex:0, demo:false, demoReason:'', loading:false};
+const state = {health:false, offline:false, model:'', provider:'模型服务', parsed:null, trip:null, dayIndex:0, demo:false, demoReason:'', loading:false};
 let progressTimer = null;
 let loadingStarted = 0;
 
@@ -75,16 +75,18 @@ function paintHealth() {
     pill.innerHTML = '<i aria-hidden="true"></i><span>' + esc(state.model) + ' · 已配置</span>';
   } else {
     pill.classList.add('ai-offline');
-    pill.title = '未检测到 ' + state.provider + ' 密钥，将展示本地演示样例';
-    pill.innerHTML = '<i aria-hidden="true"></i><span>演示样例模式</span>';
+    pill.title = state.offline ? '暂时连不上行程服务，稍后再试' : '未检测到 ' + state.provider + ' 密钥，将展示本地演示样例';
+    pill.innerHTML = '<i aria-hidden="true"></i><span>' + (state.offline ? '服务未连接' : '演示样例模式') + '</span>';
   }
 }
 async function loadHealth() {
+  let offline = false;
   try {
   const response = await fetch(tripUrl('/api/health'), {cache:'no-store', headers:{'X-Pinggy-No-Screen':'true'}});
     const data = await response.json();
     state.health = !!data.ready; state.model = data.model || ''; state.provider = data.provider || '模型服务';
-  } catch { state.health = false; }
+  } catch { state.health = false; offline = true; }
+  state.offline = offline && !state.health;
   paintHealth();
 }
 /* ------------------------------------------------------------------ cost helpers */
@@ -209,7 +211,7 @@ function renderResult(trip, parsed) {
     <div class="stat-grid">
       <div class="stat-card accent"><small>全程总预算</small><strong>${money(trip.budget)}</strong></div>
       <div class="stat-card"><small>预计花费（全员）</small><strong>${money(total)}</strong></div>
-      <div class="stat-card"><small>${remaining < 0 ? '超出预算' : '预算结余'}</small><strong style="color:${remaining < 0 ? '#cf4634' : '#147c68'}">${money(Math.abs(remaining))}</strong></div>
+      <div class="stat-card"><small>${remaining < 0 ? '超出预算' : '预算结余'}</small><strong class="${remaining < 0 ? 'over' : 'ok'}">${money(Math.abs(remaining))}</strong></div>
       <div class="stat-card"><small>人均预计</small><strong>${money(perPerson)}</strong></div>
     </div>
     <div class="result-grid">
@@ -299,7 +301,7 @@ function handleAction(action) {
   if (action === 'workbench') {
     if (!saveToWorkbench(trip)) return;
     toast('已保存到完整工作台，正在打开…');
-    setTimeout(() => { location.href = '/index.html#itinerary'; }, 250);
+    setTimeout(() => { location.href = 'index.html#itinerary'; }, 250);
   }
 }
 
